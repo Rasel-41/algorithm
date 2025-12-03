@@ -1,0 +1,548 @@
+    
+  Eta holo akdom oi j color fixed soho mane black color background e dile smoothly sob dekha jbe.  
+    
+    
+    
+    
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Tasks</title>
+</head>
+<body>
+
+    <h2>DOM Manipulation Tasks</h2>
+
+    <!-- Buttons for tasks -->
+    <button id="bgBtn">Change Background Color</button>
+    <button id="addBtn">Add List Item</button>
+    <button id="removeBtn">Remove Last List Item</button>
+    <button id="msgBtn">Display Message</button>
+
+    <br><br>
+
+    <!-- Input + Output -->
+    <input type="text" id="inputField" placeholder="Type something...">
+    <p id="output"></p>
+
+    <!-- List -->
+    <ul id="list"></ul>
+
+    <!-- JavaScript Code -->
+    <script>
+        // --------------------
+        // Task 1: Change Background Color
+        // --------------------
+        document.getElementById("bgBtn").onclick = function () {
+            // Change background to black
+            document.body.style.backgroundColor = "black";
+
+            // Change text color so it's visible
+            document.body.style.color = "white";
+
+            // Change existing list items color
+            let items = document.querySelectorAll("#list li");
+            items.forEach(function(li){
+                li.style.color = "white";
+            });
+        };
+
+        // --------------------
+        // Task 2: Add List Item
+        // --------------------
+        let count = 1;
+        document.getElementById("addBtn").onclick = function () {
+            let li = document.createElement("li");
+            li.textContent = "Item " + count;
+            count++;
+
+            // Set color based on current background
+            if(document.body.style.backgroundColor === "black"){
+                li.style.color = "white";
+            }
+
+            document.getElementById("list").appendChild(li);
+        };
+
+        // --------------------
+        // Task 3: Remove Last List Item
+        // --------------------
+        document.getElementById("removeBtn").onclick = function () {
+            let list = document.getElementById("list");
+            if (list.lastChild) {
+                list.removeChild(list.lastChild);
+            }
+        };
+
+        // --------------------
+        // Task 4: Display Message
+        // --------------------
+        document.getElementById("msgBtn").onclick = function () {
+            let output = document.getElementById("output");
+            output.textContent = "Hello, this is your message!";
+
+            // Make sure message is visible on black background
+            if(document.body.style.backgroundColor === "black"){
+                output.style.color = "white";
+            } else {
+                output.style.color = "black";
+            }
+        };
+
+        // --------------------
+        // Task 5: Dynamic Text Update (key-up)
+        // --------------------
+        document.getElementById("inputField").addEventListener("keyup", function () {
+            let output = document.getElementById("output");
+            output.textContent = this.value;
+
+            if(document.body.style.backgroundColor === "black"){
+                output.style.color = "white";
+            } else {
+                output.style.color = "black";
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
+Eta sesh.
+
+
+
+
+
+
+R eta holo akdom simple code jhokon black bade onno kono color dibo thokn sob e visible hbe.
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Tasks</title>
+</head>
+<body>
+
+    <h2>DOM Manipulation Tasks</h2>
+
+    <!-- Buttons for tasks -->
+    <button id="bgBtn">Change Background Color</button>
+    <button id="addBtn">Add List Item</button>
+    <button id="removeBtn">Remove Last List Item</button>
+    <button id="msgBtn">Display Message</button>
+
+    <br><br>
+
+    <!-- Input + Output -->
+    <input type="text" id="inputField" placeholder="Type something...">
+    <p id="output"></p>
+
+    <!-- List -->
+    <ul id="list"></ul>
+
+    <!-- JavaScript Code -->
+    <script>
+        // --------------------
+        // Task 1: Change Background Color
+        // --------------------
+        document.getElementById("bgBtn").onclick = function () {
+            document.body.style.backgroundColor = "yellow";
+        };
+
+        // --------------------
+        // Task 2: Add List Item
+        // --------------------
+        let count = 1;
+        document.getElementById("addBtn").onclick = function () {
+            let li = document.createElement("li");
+            li.textContent = "Item " + count;
+            count++;
+            document.getElementById("list").appendChild(li);
+        };
+
+        // --------------------
+        // Task 3: Remove Last List Item
+        // --------------------
+        document.getElementById("removeBtn").onclick = function () {
+            let list = document.getElementById("list");
+            if (list.lastChild) {
+                list.removeChild(list.lastChild);
+            }
+        };
+
+        // --------------------
+        // Task 4: Display Message
+        // --------------------
+        document.getElementById("msgBtn").onclick = function () {
+            document.getElementById("output").textContent =
+                "Hello, this is your message!";
+        };
+
+        // --------------------
+        // Task 5: Dynamic Text Update (key-up)
+        // --------------------
+        document.getElementById("inputField").addEventListener("keyup", function () {
+            document.getElementById("output").textContent = this.value;
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+Eta holo oi j 3 ta api meal er 1st er ta item category,2nd ta thumble, 3rd hosse description.
+
+
+import axios from "axios";
+import { useEffect, useState } from "react";
+
+const App = () => {
+  // 🟢 Step-1: Category API Data
+  const [categories, setCategories] = useState([]);
+
+  // 🟢 Step-2: Meals API Data
+  const [meals, setMeals] = useState([]);
+
+  // 🟢 Step-3: Meal Details API Data
+  const [mealDetails, setMealDetails] = useState([]);
+
+  // 🟢 UI Stage Controller
+  const [stage, setStage] = useState("category"); // category → meals → details
+
+  // -----------------------------------
+  // 🟢 Category Load (API-1)
+  // -----------------------------------
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  const fetchCategories = async () => {
+    try {
+      const res = await axios.get(
+        "https://www.themealdb.com/api/json/v1/1/categories.php"
+      );
+
+      setCategories(res.data.categories);
+    } catch (error) {
+      console.error("ডেটা আনতে সমস্যা হয়েছে:", error);
+    }
+  };
+
+  // -----------------------------------
+  // 🟢 Meals Load by Category (API-2)
+  // -----------------------------------
+  const fetchMeals = async (cat) => {
+    try {
+      const res = await axios.get(
+        https://www.themealdb.com/api/json/v1/1/filter.php?c=${cat}
+      );
+
+      setMeals(res.data.meals);
+      setStage("meals");
+    } catch (error) {
+      console.error("ডেটা আনতে সমস্যা হয়েছে:", error);
+    }
+  };
+
+  // -----------------------------------
+  // 🟢 Meal Details by ID (API-3)
+  // -----------------------------------
+  const fetchMealDetails = async (id) => {
+    try {
+      const res = await axios.get(
+        https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}
+      );
+
+      setMealDetails(res.data.meals);
+      setStage("details");
+    } catch (error) {
+      console.error("ডেটা আনতে সমস্যা হয়েছে:", error);
+    }
+  };
+
+  return (
+    <div style={{ padding: 20 }}>
+      
+      {/* -----------------------------------
+          UI: 1️⃣ SHOW CATEGORY
+      ----------------------------------- */}
+      {stage === "category" && (
+        <div>
+          <h2>Meal Categories</h2>
+
+          {categories.map((item) => (
+            <div key={item.idCategory}>
+              <h3 
+                style={{ cursor: "pointer", color: "blue" }}
+                onClick={() => fetchMeals(item.strCategory)}
+              >
+                {item.strCategory}
+              </h3>
+
+              <img src={item.strCategoryThumb} width={150} />
+              <p>{item.strCategoryDescription}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* -----------------------------------
+          UI: 2️⃣ SHOW MEALS BY CATEGORY
+      ----------------------------------- */}
+      {stage === "meals" && (
+        <div>
+          <button onClick={() => setStage("category")}>⬅ Back</button>
+          <h2>Meals List</h2>
+
+          {meals.map((item) => (
+            <div 
+              key={item.idMeal}
+              style={{ cursor: "pointer" }}
+              onClick={() => fetchMealDetails(item.idMeal)}
+            >
+              <h3>{item.strMeal}</h3>
+              <img src={item.strMealThumb} width={150} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* -----------------------------------
+          UI: 3️⃣ SHOW MEAL DETAILS BY ID
+      ----------------------------------- */}
+      {stage === "details" && (
+        <div>
+          <button onClick={() => setStage("meals")}>⬅ Back</button>
+          <h2>Meal Details</h2>
+
+          {mealDetails.map((item) => (
+            <div key={item.idMeal}>
+              <h3>{item.strMeal}</h3>
+              <img src={item.strMealThumb} width={200} />
+              <p>Category: {item.strCategory}</p>
+              <p>Area: {item.strArea}</p>
+              <p>{item.strInstructions}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+export default App;
+
+// eta holo weather er code bujcho j ta akdom simple akta weather app 
+
+
+
+
+import { useState, useEffect } from "react";
+
+function App() {
+  const [city, setCity] = useState("");     
+  const [suggestions, setSuggestions] = useState([]); 
+  const [weather, setWeather] = useState(null);       
+  const [error, setError] = useState("");             
+
+  // Fetch city suggestions
+  useEffect(() => {
+    if (city.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+
+    fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`)
+      .then(res => res.json())
+      .then(data => setSuggestions(data.results || []))
+      .catch(() => setSuggestions([]));
+  }, [city]);
+
+  // Fetch current weather
+  const fetchWeather = async (selectedCity) => {
+    setWeather(null);
+    setError("");
+    setSuggestions([]);
+
+    try {
+      const { latitude, longitude, name, country } = selectedCity;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=sunrise,sunset&timezone=auto`;
+
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Weather fetch failed");
+
+      const data = await res.json();
+      setWeather({ ...data, place: `${name}, ${country}` });
+    } catch {
+      setError("Failed to fetch weather data");
+    }
+  };
+
+  return (
+    <div style={{ textAlign: "center", fontFamily: "Arial", marginTop: 30 }}>
+      <h2>🌤️ Simple Weather App</h2>
+
+      {/* Input box */}
+      <input
+        type="text"
+        placeholder="Enter city"
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+        style={{ padding: 8, width: 200 }}
+      />
+
+      {/* Suggestions list */}
+      {suggestions.length > 0 && (
+        <ul style={{ listStyle: "none", margin: "10px auto", padding: 0, width: 220, border: "1px solid #ccc" }}>
+          {suggestions.map((s) => (
+            <li
+              key={s.id}
+              style={{ padding: 6, cursor: "pointer" }}
+              onClick={() => fetchWeather(s)}
+            >
+              {s.name}, {s.country}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Error message */}
+      {error && <p style={{ color: "red" }}>{error}</p>}
+
+      {/* Display current weather with sunrise/sunset */}
+      {weather && (
+        <div style={{ marginTop: 20 }}>
+          <h3>{weather.place}</h3>
+          <p>
+            🌡️ {weather.current_weather.temperature}°C | 💨 {weather.current_weather.windspeed} km/h
+          </p>
+          <p>
+            🌅 {weather.daily.sunrise[0].split("T")[1]} | 🌇 {weather.daily.sunset[0].split("T")[1]}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
+
+//Eta o weather code 
+
+import { useState } from "react";
+
+export default function App() {
+  const [city, setCity] = useState("");
+  const [weather, setWeather] = useState(null);
+  const [err, setErr] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
+
+  // Fetch suggestions while typing
+  const fetchSuggestions = async (value) => {
+    setCity(value);
+
+    if (value.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+
+    try {
+      const res = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${value}&count=5`
+      );
+      const data = await res.json();
+
+      if (data.results) setSuggestions(data.results);
+      else setSuggestions([]);
+    } catch (e) {
+      setSuggestions([]);
+    }
+  };
+
+  // When user clicks a city suggestion
+  const selectCity = (name) => {
+    setCity(name);
+    setSuggestions([]);
+  };
+
+  const getWeather = async () => {
+    setErr("");
+    setWeather(null);
+
+    if (!city) {
+      setErr("Please enter a city");
+      return;
+    }
+
+    try {
+      const geoRes = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`
+      );
+      const geoData = await geoRes.json();
+
+      if (!geoData.results || geoData.results.length === 0) {
+        setErr("City not found");
+        return;
+      }
+
+      const { latitude, longitude, name, country } = geoData.results[0];
+
+      const weatherRes = await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&daily=sunrise,sunset&timezone=auto`
+      );
+      const wData = await weatherRes.json();
+
+      setWeather({ ...wData, place: `${name}, ${country}` });
+    } catch (e) {
+      setErr("Failed to fetch weather");
+    }
+  };
+
+  return (
+    <div>
+      <h2>Weather App</h2>
+
+      <input
+        type="text"
+        placeholder="Enter city"
+        value={city}
+        onChange={(e) => fetchSuggestions(e.target.value)}
+      />
+
+      {/* Suggestion Box */}
+      {suggestions.length > 0 && (
+        <ul>
+          {suggestions.map((item) => (
+            <li key={item.id} onClick={() => selectCity(item.name)}>
+              {item.name}, {item.country}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <button onClick={getWeather}>Get Weather</button>
+
+      {err && <p>{err}</p>}
+
+      {weather?.current_weather && (
+        <div>
+          <h3>{weather.place}</h3>
+          <p>Temperature: {weather.current_weather.temperature}°C</p>
+          <p>Wind Speed: {weather.current_weather.windspeed} km/h</p>
+          <p>Sunrise: {weather.daily.sunrise[0].split("T")[1]}</p>
+          <p>Sunset: {weather.daily.sunset[0].split("T")[1]}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
